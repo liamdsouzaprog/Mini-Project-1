@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Set up the page and link the CSS and JavaScript files. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Course Explorer</h1>
+
+  <!-- Let the user choose a JSON file and show any loading errors below it. -->
+  <h2><label for="file">Load Courses (JSON)</label></h2>
+  <input type="file" id="file" accept=".json,application/json">
+  <p id="message" role="status"></p>
+
+  <!-- Start each filter at All. JavaScript adds the options from the file. -->
+  <h2>Sort and Filter</h2>
+  <div id="controls">
+    <label>Department:
+      <select id="department"><option value="">All</option></select>
+    </label>
+
+    <label>Level:
+      <select id="level"><option value="">All</option></select>
+    </label>
+
+    <label>Credits:
+      <select id="credits"><option value="">All</option></select>
+    </label>
+
+    <label>Instructor:
+      <select id="instructor"><option value="">All</option></select>
+    </label>
+
+    <!-- None keeps the courses in the order they appear in the file. -->
+    <label>Sort By:
+      <select id="sort">
+        <option value="">None</option>
+        <option value="id-asc">ID (A-Z)</option>
+        <option value="id-desc">ID (Z-A)</option>
+        <option value="title-asc">Title (A-Z)</option>
+        <option value="title-desc">Title (Z-A)</option>
+        <option value="semester-asc">Semester (Earliest first)</option>
+        <option value="semester-desc">Semester (Latest first)</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Display the course list beside the details of the selected course. -->
+  <main>
+    <ul id="courseList" aria-label="Courses"></ul>
+    <section id="details" aria-label="Course details">
+      Select a course to see its details.
+    </section>
+  </main>
+</body>
+</html>
